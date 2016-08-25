@@ -3,3 +3,9 @@ The Virtual Device Server is a server that handles dedicated output channels. It
 This is most useful for permanent or semi-permanent experimental setups where a particular channel is unlikely to change purpose. In such a situation the VDS provides convenience, and removes one avenue of human error, as the purpose of a channel is more evident when it is referred to by a name that describes its purpose.
 
 [[What is a channel|channel]]
+
+[[Using the VDS|usage]]
+
+[[VDS Signals|signals]]
+
+[[Registry structure]]
