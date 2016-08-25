@@ -19,7 +19,7 @@ Boolean properties corresponding to whether or not the channel has the ability t
 The following properties determine how the channel measures (performs the get_channel command.) If has_get is False, then these properties can be left empty.
 
 == get_setting ==
-This is a list of three strings that point to a the specific setting that the channel's "get" feature uses. The form is [server, device, setting] corresponding to a LabRAD server, a device on that server, and a setting from that server, respectively.
+This is a list of three strings that point to a the specific setting that the channel's "get" feature uses. The form is <code>[server, device, setting]</code> corresponding to a LabRAD server, a device on that server, and a setting from that server, respectively.
 
 == get_inputs ==
 This is a list of inputs to be passed to the get setting when calling it. They are stored as strings, and their corresponding units are determined by the property get_inputs_units (below.)
@@ -41,7 +41,7 @@ Additionally, if the entry starts with a period, these rules will be overridden 
 The following properties determine how the channel controls (sets) the value it represents (how it performs the set_channel command.) If has_set is False, these can be left blank/empty.
 
 == set_setting ==
-List of [server, device, setting] pointing to the LabRAD Server, device, and setting that are used to perform the set_channel command. Same behavior as get_setting.
+List of <code>[server, device, setting]</code> pointing to the LabRAD Server, device, and setting that are used to perform the set_channel command. Same behavior as get_setting.
 
 == set_var_slot ==
 The set command sets the channel to a specific value, as specified in the set_channel command. This value needs to be passed to the LabRAD setting, and is often not the only argument that is passed to it. These arguments are split up in to two parts: the variable, which is specified each time the value is set, and the "statics" which are constant and specified by the properties below.
