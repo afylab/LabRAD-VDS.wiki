@@ -14,7 +14,7 @@ Below are a list of the Virtual Device Server's settings
 Specify name and/or ID to determine which channel to set. Both are specified as strings; empty strings are interpreted as unspecified.
 
 = get_channel =
-<code>get_channel(ID,name = "")</code> retrieves / measures the value of the channel. The value returned '''is not''' subject to offset and scale.
+<code>get_channel(ID,name = "")</code> retrieves / measures the value of the channel. The value returned '''is not subject to offset and scale'''.
 
 = list_channels =
 <code>list_channels()</code> returns a list of all VDS channels. The list is in the form <code>[ [ID, name], [ID, name], ... ]</code>
@@ -41,4 +41,4 @@ This command deletes the specified channel.
 
 It takes the form <code>[ [property_name, new_value], [property_name, new_value], ... ]</code>
 
-For instance, to change the minimum and maximum values for a channel, <code>modifications</code> would be <code>[['set_min', 0], [set_max, 1]]</code>. This would set the minimum value to 1, and the maximum value to zero.
+For instance, to change the minimum and maximum values for a channel, <code>modifications</code> would be <code>[['set_min', 0], [set_max, 1]]</code>. This would set the minimum value to 0, and the maximum value to 1.
