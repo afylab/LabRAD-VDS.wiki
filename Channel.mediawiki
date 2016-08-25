@@ -57,7 +57,7 @@ This is a list of the aforementioned static inputs for the set setting. They are
 List of units associated with the values in set_statics; each value will be converted to the appropriate units before being passed to the setting. Units behave identically to get_inputs_units above.
 
 == min, max, offset, scale ==
-The second notable function of the Virtual Device Server is that the user can specify a domain (min and max values) and transformation (offset and scale) for the values of a channel. This can be used to prevent damage to hardware by limiting, for instance, the value of a voltage to a safe range. Offset and scale can be used to simplify input if the channel is consistently used in a particular regime.
+The second notable function of the Virtual Device Server is that the user can specify a domain (min and max values) and transformation (offset and scale) for the values of a channel. Min and max can be used to prevent damage to hardware by limiting, for instance, the value of a voltage to a safe range; offset and scale can be used to simplify input if the channel is consistently used in a particular regime.
 
 min: the absolute minimum value for the channel to set (enforced after offset and scale)
 
