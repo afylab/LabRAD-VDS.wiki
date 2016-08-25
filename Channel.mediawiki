@@ -1,0 +1,20 @@
+In the Virtual Device Server (VDS,) a "channel" is intended to represent a particular physical value. The channel can either control the value, measure the value, or both. To achieve this, the channel is supplied with information about one or two LabRAD device servers & settings, corresponding to being able to set and/or measure a particular value. Listed below are the properties of a channel, and their individual descriptions/purposes.
+
+=== name and ID ===
+The name and ID of a channel are used to refer to the channel. When specifying a channel, the user may specify a name, an ID, or both. The channel used will be the one with the same name/ID as given; if both are given, they must belong to the same channel (IE don't specify the name of one channel with the ID of a different channel; if this happens, an error will be thrown.)
+
+=== label ===
+The label of a channel is the default axis/plot label for when this channel shows up on a graph. This property is optional and its use is not enforced; it is up to the client whether or not to use this supplied label.
+
+=== description ===
+An open-ended "description" of the channel (what device it's for, what its purpose is, etc.) Again, this property isn't required and doesn't have an inherent effect on the channel; however, it can be useful for clients to use this property to provide information about a given channel.
+
+=== tags ===
+A list of tags (strings) applied to the channel. Their intended use is to be able to categorize channels, or to differentiate between channels belonging to different physical hardware setups (or experimental setups.)
+
+=== has_get, has_set ===
+Boolean properties corresponding to whether or not the channel has the ability to measure and control (get and set respectively) the value that it represents. A channel may have either or both of these abilities, but it would make no sense to allow a channel to have neither.
+
+=== get properties ===
+The following properties determine how the channel measures (performs the get_channel command.) If has_get is False, then these properties can be left empty.
+
