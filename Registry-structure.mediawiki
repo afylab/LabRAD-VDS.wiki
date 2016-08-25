@@ -1,0 +1,20 @@
+Channels are stored as folders in the LabRAD registry directory <code>\virtual_device_server\channels\</code>
+
+The name of a channel's folder is "ID (name)"
+
+Each channel folder has two subfolders, named "set" and "get". They contain the properties related to (and prefixed with) the "set" and "get" portions of the channel, respectively.
+
+= properties stored in the main folder =
+The following properties are stored in the channel's primary folder ( <code>\virtual_device_server\channels\ID (name)\</code> )
+
+name, ID, label, description, tags, has_get, has_set
+
+= properties stored in the "get" folder =
+The following properties are stored in the channel's "get" subfolder. The actual properties in the registry lack the "get_" prefix, as their association is already specified by the folder in which they reside.
+
+get_setting, get_inputs, get_inputs_units
+
+= properties stored in the "set" folder =
+The following properties are stored int he channel's "set" subfolder. The actual properties in the registry lack the "set_" prefix, as their association is already specified by the folder in which they reside.
+
+set_setting, set_var_slot, set_var_units, set_statics, set_statics_units, set_min, set_max, set_offset, set_scale
