@@ -1,0 +1,44 @@
+The Virtual Device Server (VDS) is run as a LabRAD Server. To run it, simply run the python file <code>virtual_device_server.py</code> once LabRAD is running.
+
+To access the VDS through Python, access it the same way you would any LabRAD server
+
+<pre>import labrad
+cxn = labrad.connect()
+cxn.virtual_device_server.list_channels()</pre>
+
+Below are a list of the Virtual Device Server's settings
+
+= set_channel =
+<code>set_channel(value, ID, name = "")</code> sets the value of the channel. The value specified will be subject to offset and scale, then checked against the bounds (min and max.)
+
+Specify name and/or ID to determine which channel to set. Both are specified as strings; empty strings are interpreted as unspecified.
+
+= get_channel =
+<code>get_channel(ID,name = "")</code> retrieves / measures the value of the channel. The value returned **is not** subject to offset and scale.
+
+= list_channels =
+<code>list_channels()</code> returns a list of all VDS channels. The list is in the form <code>[ [ID, name], [ID, name], ... ]</code>
+
+= list_channel_details =
+<code>list_channel_details(ID,name = "")</code> returns a list of the properties of a channel as specified by name and/or ID.
+
+The properties are returned in the following order: <code>[ID, name, label, description, tags, has_get, has_set, get_setting, get_inputs, get_inputs_units, set_setting, set_var_slot, set_var_units, set_statics, set_statics_units, set_min, set_max, set_offset, set_scale]</code>
+
+= reg_add_channel =
+<code>reg_add_channel(ID, name, label, description, tags, has_get, has_set, get_setting, get_inputs, get_inputs_units, set_setting, set_var_slot, set_var_units, set_statics, set_statics_units, set_min, set_max, set_offset, set_scale)</code>
+
+This command is used to create a new channel. The inputs correspond to the properties of the new channel.
+
+= reg_del_channel =
+<code>reg_del_channel(ID, name = "")</code>
+
+This command deletes the specified channel.
+
+= modify_channel_details =
+<code>modify_channel_details(modifications, ID, name = ""),</code> is used to change the properties of a channel. ID and name are used as usual to determine which channel is being modified.
+
+<code>modifications</code> is a list of properties to change, and their new values.
+
+It takes the form <code>[ [property_name, new_value], [property_name, new_value], ... ]</code>
+
+For instance, to change the minimum and maximum values for a channel, <code>modifications</code> would be <code>[['set_min', 0], [set_max, 1]]</code>. This would set the minimum value to 1, and the maximum value to zero.
