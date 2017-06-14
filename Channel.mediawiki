@@ -31,7 +31,7 @@ This is a list of the units corresponding the the entries in the get_inputs prop
 
 "i" "int" and "integer" -> int
 
-"f" "v" and "float" -> float
+"f" "v" "" (empty string) and "float" -> float
 
 Anything else is interpreted as a LabRAD Value
 
